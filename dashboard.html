@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Argent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js "></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="main-sidebar">
+            <div class="aside-header">
+                <div class="franck">
+                    <img src="image/logo.png" alt="">
+                <h3>FCRV Bank</h3>
+                </div>
+                <div class="close" id="closeSidebar">
+                    <span class="material-symbols-outlined">close</span>
+                </div>
+                
+            </div>
+
+            <div class="sidebar">
+                <ul class="list-items">
+                    <li class="itemes">
+                        <a href="#">
+                            <span class="material-symbols-outlined">home</span>
+                            <span>Accueil</span>
+                        </a>
+                    </li>
+                    <li class="itemes">
+                        <a href="#">
+                            <span class="material-symbols-outlined">bar_chart</span>
+                            <span>activité</span>
+                            
+                        </a>
+                    </li>
+                    <li class="itemes">
+                        <a href="#"><span class="material-symbols-outlined">credit_card</span>
+                            <span>Transactions Récentes</span>
+                            
+                        </a>
+                    </li>
+                    <li class="itemes">
+                        <a href="#">
+                            <span class="material-symbols-outlined">warning</span>
+                            <span>Alertes Système</span>
+                            <span class="message-count">3</span>
+                            
+                        </a>
+                    </li>
+                    <li class="itemes">
+                        <a href="#">
+                            <span class="material-symbols-outlined">
+                                logout
+                                </span>
+                            <span>Deconnexion</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="main-container">
+            <h1 class="main-title">Dashboard Bancaire</h1>
+
+            <!-- Section 1: Vue d'ensemble rapide -->
+            <section class="insights">
+                <div class="card">
+                    <div class="card-container">
+                        <div class="card-header">
+                            <span class="material-symbols-outlined">person</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-infos">
+                                <h3>Total Clients</h3>
+                                <h1>1 250</h1>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <small>+17% vs mois dernier</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-container">
+                        <div class="card-header">
+                            <span class="material-symbols-outlined">savings</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-infos">
+                                <h3>Total Dépôts</h3>
+                                <h1>€3,4M</h1>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <small>+8.2% vs mois dernier</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-container">
+                        <div class="card-header">
+                            <span class="material-symbols-outlined">account_balance</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-infos">
+                                <h3>Comptes Actifs</h3>
+                                <h1>98%</h1>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <small>+2% vs mois dernier</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-container">
+                        <div class="card-header">
+                            <span class="material-symbols-outlined">paid</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-infos">
+                                <h3>Encours Crédits</h3>
+                                <h1>€2,1M</h1>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <small>-1.2% vs mois dernier</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-container">
+                        <div class="card-header">
+                            <span class="material-symbols-outlined">security</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-infos">
+                                <h3>Alertes Sécurité</h3>
+                                <h1>3</h1>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <small>Dernière tentative suspecte</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Graphique d'activité -->
+            <section class="activity-chart" style="position: relative; height:400px; width:100%;">
+                <h2 class="chart-title">Évolution des dépôts / retraits (7 derniers jours)</h2>
+                <canvas id="deposit-withdrawal-chart"></canvas>
+            </section>
+
+            <!-- Section 3: Transactions récentes -->
+            <section class="recent-orders">
+                <div class="ro-title">
+                    <h2 class="recent-orders-titles">Transactions Récentes</h2>
+                    <a href="#" class="show-all">Tout afficher</a>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom Client</th>
+                            <th>Type</th>
+                            <th>Montant</th>
+                            <th>Date</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Jean Dupont</td>
+                            <td>Dépôt</td>
+                            <td>€1 200</td>
+                            <td>2025-04-01</td>
+                            <td class="text-cyan">Réussi</td>
+                        </tr>
+                        <tr>
+                            <td>Lisa Martin</td>
+                            <td>Retrait</td>
+                            <td>€800</td>
+                            <td>2025-04-01</td>
+                            <td class="text-fuschia">En attente</td>
+                        </tr>
+                        <tr>
+                            <td>Paul Moreau</td>
+                            <td>Prêt</td>
+                            <td>€15 000</td>
+                            <td>2025-03-31</td>
+                            <td class="text-cyan">Approuvé</td>
+                        </tr>
+                        <tr>
+                            <td>Sophie Lefevre</td>
+                            <td>Dépôt</td>
+                            <td>€3 000</td>
+                            <td>2025-03-30</td>
+                            <td class="text-cyan">Réussi</td>
+                        </tr>
+                        <tr>
+                            <td>Lucien Durand</td>
+                            <td>Retrait</td>
+                            <td>€500</td>
+                            <td>2025-03-29</td>
+                            <td class="text-fuschia">En attente</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 4: Nouveaux clients -->
+            <section class="recent-orders">
+                <div class="ro-title">
+                    <h2 class="recent-orders-titles">Nouveaux Clients</h2>
+                    <a href="#" class="show-all">Tout afficher</a>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom Client</th>
+                            <th>Date d'inscription</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>FOUKENG</td>
+                            <td>02/05/2025</td>
+                            <td class="text-cyan">Vérifié</td>
+                        </tr>
+                        <tr>
+                            <td>RYAN</td>
+                            <td>03/05/2025</td>
+                            <td class="text-fuschia">Non Vérifié</td>
+                        </tr>
+                        <tr>
+                            <td>CHARONNE</td>
+                            <td>04/05/2025</td>
+                            <td class="text-cyan">Vérifié</td>
+                        </tr>
+                        <tr>
+                            <td>VINNY</td>
+                            <td>07/05/2025</td>
+                            <td class="text-cyan">Vérifié</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+        <div class="extrabar">
+            <header class="header-rignt">
+                <button class="toggle-menu-btn" id="openSidebar">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+
+                <div class="toogle-theme">
+                    <span class="material-symbols-outlined active">light_mode</span>
+                    <span class="material-symbols-outlined">dark_mode</span>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-info">
+                        <p>Franck, <strong>Admin</strong></p>
+                        <small>Banque FCRV</small>
+                    </div>
+
+                    <div class="profile-image">
+                        <img src="image/homme.jpg" alt="" width="100%">
+                    </div>
+                </div>
+            </header>
+
+            <div class="recent-update">
+                <section class="system-alerts">
+                <h2 class="alert-title">Alertes Système</h2>
+                <ul class="alerts-list">
+                    <li class="alert-item text-fuschia">⚠️ Tentative de connexion suspecte</li>
+                    <li class="alert-item text-fuschia">⚠️ Anomalie détectée dans les données</li>
+                    <li class="alert-item text-fuschia">⚠️ Document manquant pour KYC - Dupont J.</li>
+                </ul>
+            </section>
+            </div>
+
+            <div class="analytics">
+                <span class="material-symbols-outlined">
+                    tune
+                    <span class="action-title">
+                        Gestion Rapide</span>
+                </span>
+                <button class="new-product"><span class="material-symbols-outlined">person_add</span>
+                     <h3>Créer un compte client</h3>
+                </button>
+                
+                <button class="new-product"><span class="material-symbols-outlined">group</span>
+                     <h3>Gérer les employés / rôles</h3>
+                </button>
+                
+                <button class="new-product"><span class="material-symbols-outlined">assessment</span>
+                     <h3>Générer un rapport</h3>
+                </button>
+                
+                <button class="new-product"><span class="material-symbols-outlined">settings</span>
+                     <h3>Accéder aux paramètres</h3>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+
+    <script src="dashboard.js"></script>
+    
+</body>
+</html>

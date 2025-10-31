@@ -1,0 +1,34 @@
+<section class="new-clients">
+                <h2 class="section-title">Nouveaux Clients</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Date d'inscription</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Amélie Dubois</td>
+                            <td>2025-04-02</td>
+                            <td class="text-cyan">Vérifié</td>
+                        </tr>
+                        <tr>
+                            <td>Mathieu Petit</td>
+                            <td>2025-04-01</td>
+                            <td class="text-fuschia">Non vérifié</td>
+                        </tr>
+                        <tr>
+                            <td>Clara Bernard</td>
+                            <td>2025-03-31</td>
+                            <td class="text-cyan">Vérifié</td>
+                        </tr>
+                        <tr>
+                            <td>Thomas Leroy</td>
+                            <td>2025-03-30</td>
+                            <td class="text-fuschia">Non vérifié</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
